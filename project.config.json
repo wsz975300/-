@@ -1,0 +1,19 @@
+{
+  "miniprogramRoot": "./",
+  "projectname": "转盘决策器",
+  "description": "Canvas 转盘决策器小程序",
+  "appid": "wx011cd7bb69b1a0a7",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "coverView": true,
+    "compileHotReLoad": true
+  },
+  "compileType": "miniprogram",
+  "libVersion": "3.0.0",
+  "condition": {},
+  "simulatorPluginLibVersion": {}
+}

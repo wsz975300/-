@@ -1,0 +1,64 @@
+<view class="page safe-area-bottom">
+  <view class="header">
+    <view class="title">转盘决策器</view>
+    <view class="subtitle">自定义选项，一键旋转做决定</view>
+  </view>
+
+  <view class="wheel-card">
+    <view class="wheel-wrap">
+      <canvas
+        class="wheel-canvas"
+        canvas-id="wheel"
+        id="wheel"
+        type="2d"
+        style="width: {{canvasPx}}px; height: {{canvasPx}}px;"
+        width="{{canvasWidth}}"
+        height="{{canvasHeight}}"
+      />
+
+      <view class="pointer" aria-label="指针" />
+      <view
+        class="hub {{spinning ? 'hub--disabled' : ''}}"
+        aria-label="中心按钮"
+        bindtap="startSpin"
+      >
+        <view class="hub-inner">{{spinning ? '…' : 'GO'}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="options-card">
+    <view class="card-title">选项（2–12 个）</view>
+
+    <scroll-view class="options-list" scroll-y>
+      <block wx:for="{{options}}" wx:key="id">
+        <view class="option-row">
+          <view class="option-index">{{index + 1}}</view>
+          <input
+            class="option-input"
+            value="{{item.text}}"
+            placeholder="输入选项文字"
+            maxlength="18"
+            data-idx="{{index}}"
+            bindinput="onOptionInput"
+          />
+          <button
+            class="icon-btn"
+            data-idx="{{index}}"
+            bindtap="removeOption"
+            disabled="{{options.length <= 2 || spinning}}"
+          >
+            删除
+          </button>
+        </view>
+      </block>
+    </scroll-view>
+
+    <view class="option-actions">
+      <button class="ghost-btn" bindtap="addOption" disabled="{{options.length >= 12 || spinning}}">添加选项</button>
+      <button class="ghost-btn" bindtap="resetOptions" disabled="{{spinning}}">重置为 2 项</button>
+    </view>
+  </view>
+
+</view>
+
